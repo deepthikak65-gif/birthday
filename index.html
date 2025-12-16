@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+<style>
+/* GENERAL STYLING */
+body,html{
+    margin:0;
+    padding:0;
+    height:100%;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+/* BACKGROUND */
+.screen{
+    width:100%;
+    height:100%;
+    position:absolute;
+    top:0;
+    left:0;
+    display:none;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    color:white;
+    background:linear-gradient(135deg, #d545ff, #ff6ad5, #b300ff);
+    background-size:400% 400%;
+    animation:bgAnim 10s ease infinite;
+}
+@keyframes bgAnim{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+.active{
+    display:flex;
+}
+
+/* HEART + GLITTER ANIMATION */
+.heart{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation:fall 5s linear infinite;
+    opacity:0.8;
+}
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(800px) rotate(360deg);}
+}
+
+/* CONFETTI CANVAS */
+#confettiCanvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* START BUTTON */
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:8px;
+    background:#fff;
+    color:#b300ff;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* COUNTDOWN */
+#countdownNumber{
+    font-size:120px;
+    font-weight:bold;
+}
+
+/* ENVELOPE */
+#envelopeContainer{
+    width:160px;
+    height:110px;
+    position:relative;
+    cursor:pointer;
+    perspective:600px;
+}
+#envelopeBody{
+    width:160px;
+    height:110px;
+    background:white;
+    border-radius:5px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#b300ff;
+    font-weight:900;
+    font-size:22px;
+    z-index:1;
+    position:relative;
+}
+#envelopeFlap{
+    width:160px;
+    height:60px;
+    background:white;
+    position:absolute;
+    top:0;
+    left:0;
+    border-bottom-left-radius:5px;
+    border-bottom-right-radius:5px;
+    transform-origin:top center;
+    transition:0.5s;
+    z-index:2;
+}
+#envelopeContainer.open #envelopeFlap{
+    transform:rotateX(-180deg);
+}
+
+/* MESSAGES INSIDE ENVELOPE */
+.message{
+    display:none;
+    margin-top:15px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* PHOTOS */
+.photo{
+    width:250px;
+    height:350px;
+    object-fit:cover;
+    border-radius:15px;
+    border:4px solid white;
+    display:none;
+}
+.photoMessage{
+    font-size:22px;
+    margin-top:10px;
+    display:none;
+}
+
+/* FINAL LETTER */
+#letterText{
+    width:80%;
+    font-size:24px;
+    white-space:pre-line;
+    border:3px solid white;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ BACKGROUND MUSIC -->
+<audio id="bgMusic" src="hinannabgm.mp3" loop></audio>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- SCREEN 1: START -->
+<div id="startScreen" class="screen active">
+    <h1>Click to Start the Surprise 🎉</h1>
+    <button id="startBtn">Start</button>
+</div>
+
+<!-- SCREEN 2: COUNTDOWN -->
+<div id="countdownScreen" class="screen">
+    <div id="countdownNumber">5</div>
+</div>
+
+<!-- SCREEN 3: WISHES -->
+<div id="wishScreen" class="screen">
+    <h1>Happy Birthday My Love 💜💖</h1>
+    <p>You mean everything to me…</p>
+</div>
+
+<!-- SCREEN 4: ENVELOPE SURPRISE -->
+<div id="envelopeScreen" class="screen">
+    <div id="envelopeContainer">
+        <div id="envelopeFlap"></div>
+        <div id="envelopeBody">Open Me</div>
+    </div>
+
+    <div class="message">bujji kannaa!!! happyy birthdayyy bujjiii!!! chalaaa hpy ga undiii kannaaa nitho 2nd bday nannaa edi nikkuu nathoo🎂🎉 💖</div>
+    <div class="message">thankk youuu nannaaa!!! entha mandi girls kuda nannu choose chesukuni unandhukuuu...i loveeee youuuu sooooo muchhhh rahhh bujjiii kannaluuu💓💗 ✨</div>
+    <div class="message">erojuuu ni bdayyy chalaa hpy ga spend chyali ani undi...roju mothamm nithone undali ani undiii kani adi avadhhu ga nannaa cuz of clggg😣em chedam bujjii inko 5 yrs malli direct ga kalisi chesukovachuuu aa moment kosam chala w8ingg nannaa nenuuu❣💘🎊</div>
+    <div class="message">nannaa...i love you so muchh nannaa... ❤thank you so muchh nannaa na kosam nv eroju puttindhukuu nd nannu kalisindhuku...💖💝️</div>
+    
+</div>
+
+<!-- SCREEN 5: PHOTOS + MESSAGES -->
+<div id="photoScreen" class="screen">
+    <img id="photo1" class="photo" src="santhuuu.jpg">
+    <div id="msg1" class="photoMessage">happyy birthdayy nannaaa....2nd bday natho nikku halaa hyp ga celebrate chusukundam sare na nannaaa💞</div>
+
+    <img id="photo2" class="photo" src="nabujjibngrmm.jpg">
+    <div id="msg2" class="photoMessage">ee photo na bngrm story kosam nen create chesina poto..entha istamo tlsaa ee pic ante nakku edina sad kani hpy kani feel iythe nen first ee pic chusta antha istam...😍💗 💜</div>
+
+    <img id="photo3" class="photo" src="santhuu.jpg">
+    <div id="msg3" class="photoMessage">ee pic gurthuunda nannaa ni last yr bday dhi adi nikku natho 1st bday nannaa chalaa hpy tlsaa nannaa aroju nenn iythe...💓 🌸</div>
+    <img id="photo4" class="photo" src="nasanthu.jpg">
+    <div id="msg4" class="photoMessage">ee pic lo em untavo tlsa nannaa...bale anipistav...muahhh💋😘 💗</div>
+</div>
+
+<!-- SCREEN 6: FINAL LETTER -->
+<div id="letterScreen" class="screen">
+    <div id="letterText"></div>
+</div>
+
+<script>
+
+/* SWITCH SCREENS */
+function show(screen){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(screen).classList.add('active');
+}
+
+/* CONFETTI FULL VIDEO */
+const canvas = document.getElementById("confettiCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = innerWidth;
+canvas.height = innerHeight;
+
+let confetti = [];
+function addConfetti(){
+    for(let i=0;i<10;i++){
+        confetti.push({
+            x:Math.random()*canvas.width,
+            y:-10,
+            size:5+Math.random()*8,
+            speed:2+Math.random()*3,
+            color: ["#fff","#ffb3ec","#ffccff","#ff80df","#ffffff"][Math.floor(Math.random()*5)]
+        });
+    }
+}
+function confettiAnimate(){
+    requestAnimationFrame(confettiAnimate);
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c=>{
+        c.y+=c.speed;
+        ctx.fillStyle=c.color;
+        ctx.beginPath();
+        ctx.arc(c.x,c.y,c.size,0,Math.PI*2);
+        ctx.fill();
+    });
+}
+addConfetti();
+setInterval(addConfetti,400);
+confettiAnimate();
+
+/* START BUTTON */
+document.getElementById("startBtn").onclick=()=>{
+const music = document.getElementById("bgMusic");
+music.muted = true;
+music.play().then(()=>{
+    music.muted = false;
+}).catch(()=>{});   
+    show("countdownScreen");
+    let count=5;
+    let timer=setInterval(()=>{
+        count--;
+        document.getElementById("countdownNumber").innerText=count;
+        if(count===0){
+            clearInterval(timer);
+            show("wishScreen");
+            setTimeout(()=>show("envelopeScreen"),2000);
+        }
+    },1000);
+};
+
+/* ENVELOPE */
+let currentMsg=0;
+const msgs=document.querySelectorAll(".message");
+document.getElementById("envelopeContainer").onclick=()=>{
+    document.getElementById("envelopeContainer").classList.add("open");
+
+    setTimeout(()=>{
+        if(currentMsg < msgs.length){
+            msgs[currentMsg].style.display="block";
+            currentMsg++;
+        } else {
+            show("photoScreen");
+            showPhoto(1);
+        }
+    },500);
+};
+
+/* PHOTOS */
+function showPhoto(n){
+    document.querySelectorAll(".photo").forEach(p=>p.style.display="none");
+    document.querySelectorAll(".photoMessage").forEach(m=>m.style.display="none");
+
+    let p=document.getElementById("photo"+n);
+    let m=document.getElementById("msg"+n);
+    p.style.display="block";
+    m.style.display="block";
+
+    p.onclick=()=>{
+        if(n<4) showPhoto(n+1);
+        else showFinalLetter();
+    };
+}
+
+/* FINAL LETTER */
+function showFinalLetter(){
+    show("letterScreen");
+    let text = "nannaa.. happy bithday nannaa.. erojutho nikku 19 yrs nannaa..ante nv nannuu pelli chesukovachuuu nd nannuu totally ni dani chesukovachuuu nannaa....em anntav chesukunedamaa😚💕🎉..em cheppaloo artham kavadam led nannaa nv na lyf loki vachi just 1nd half yr avutondhi anthee kaniii ee 1nd half yr lo chala phase chesam,okarini okaram baaga artham chesukunnam,chala godavalu peadinamm,danilo sagam antha na valle anuko..bt enni godavalu vachina manam vidipokunda unnam adii chalaa nachindhi nannnaa nakkuuu alane undam rahh manam..lyf lo innkaa chalaa ante chalaaa ante bdays jarupukundamm nannaa chare naa...edi ni bday na 1st gift nannaa innkaa gift unnaiii roiii... avi ani nv na daggaraki vaste istaa charee naa...i love you soooooo muchhhh rahhh bujjiiii kannnaalluuuu...nannu vadalaku nannaa nv ante pranam nannaa nakkuu...ee web page nik nachindhi anukuntuna nannaa cuz chala prema tho ma vodi💝 kosam coding nerchukuni chesaa...nak nv kavaliii nannaa enthala ante manam vidipovadam ani think ey na eyes nunchiwater vache laga chestondii innka vidipoyi asalki ante asalki undalenu nannaa nennuuu...plzz nannaaa em una emina iddaram kalise phase chedam nannaa plzz rahhh🥺😣..sare le bday roju evi ani ndhuku le kanii once again many more happy returns of the bujji kannaaa🤩🎂✨...ee bithdayy nikkuuu the most happiest bday kavalii ani korifyinggg nannnaaa.....i love youu nannaaa❤️🥰...muahhh💋😘itlu: ni priyamani bonasi.deepthikasanthosh alias ni muddala pellamm..💝❤😚😘";
+    let box=document.getElementById("letterText");
+    let i=0;
+    let typing=setInterval(()=>{
+        box.textContent=text.substring(0,i);
+        i++;
+        if(i>text.length) clearInterval(typing);
+    },60);
+}
+
+</script>
+
+</body>
+</html>
+
